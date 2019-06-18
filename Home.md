@@ -9,4 +9,4 @@
 ### Konfigurationsparameter
 
 ### Indexierung
-
+* [Indexierung in Version 3 (pre Release)](https://github.com/kitodo/kitodo-presentation/wiki/Indexing-in-Kitodo.Presentation)
