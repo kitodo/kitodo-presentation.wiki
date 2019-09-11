@@ -35,3 +35,27 @@ Die Fehlermeldung `Oops, an error occurred: The APCu backend cannot be used beca
 sudo sh -c "echo 'apc.enable_cli=1' >> /etc/php/7.0/cli/conf.d/20-apcu.ini"
 ```
 _(Text teilweise entnommen aus https://github.com/kitodo/kitodo-tutorials/blob/master/kitodo3/13_daten-indexieren.md)_
+
+## Typo3 8 und Kitodo 3
+cli_dispatch.phpsh wurde als [Deprecation](https://docs.typo3.org/c/typo3/cms-core/master/en-us/Changelog/8.7/Deprecation-80468-CommandLineInterfaceCliKeysAndCli_dispatchphpsh.html) deklariert.
+
+Bei einer Installation mit Composer wurde von (UB Mannheim) uns folgende Syntax ermittelt:
+
+```
+cd PfadZuComposerRootDir
+sudo -u www-data vendor/bin/typo3cms dlf:kitodo:index --doc "https://digi.bib.uni-mannheim.de/periodika/fileadmin/data/DeutReunP_856399094_19360528/DeutReunP_856399094_19360528.xml" --pid 6 --solr 1
+```
+
+Es bietet zwei Tasks an: `dlf:kitodo:index` und `dlf:kitodo:reindex`. 
+
+#### Beim Indexieren müssen folgende Parameter angegeben werden:
+
+* `--doc UID/URL` (Datei im Dateisystem oder Link zur METS Datei)
+* `--pid UID` (TYPO3 page id des Dateiordners, in dem die Records gespeichert werden sollen)
+* `--solr UID` (ID des Solr Cores, der von Kitodo.Presentation angelegt wurde)
+
+#### Beim ReIndexieren müssen folgende Parameter angegeben werden:
+
+* `--coll UID` (UID der Sammlung)
+* `--pid UID` (TYPO3 page id des Dateiordners, in dem die Records gespeichert werden sollen)
+* `--solr UID` (ID des Solr Cores, der von Kitodo.Presentation angelegt wurde)
