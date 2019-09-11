@@ -39,14 +39,14 @@ _(Text teilweise entnommen aus https://github.com/kitodo/kitodo-tutorials/blob/m
 ## Typo3 8 und Kitodo 3
 cli_dispatch.phpsh wurde als [Deprecation](https://docs.typo3.org/c/typo3/cms-core/master/en-us/Changelog/8.7/Deprecation-80468-CommandLineInterfaceCliKeysAndCli_dispatchphpsh.html) deklariert.
 
-Bei einer Installation mit Composer wurde von (UB Mannheim) uns folgende Syntax ermittelt:
+Bei einer Installation mit Composer wurde von uns (UB Mannheim) folgende Syntax ermittelt:
 
 ```
 cd PfadZuComposerRootDir
 sudo -u www-data vendor/bin/typo3cms dlf:kitodo:index --doc "https://digi.bib.uni-mannheim.de/periodika/fileadmin/data/DeutReunP_856399094_19360528/DeutReunP_856399094_19360528.xml" --pid 6 --solr 1
 ```
 
-Es bietet zwei Tasks an: `dlf:kitodo:index` und `dlf:kitodo:reindex`. 
+Es stehen zwei Optionen zur Verfügung: `dlf:kitodo:index` und `dlf:kitodo:reindex`. 
 
 #### Beim Indexieren müssen folgende Parameter angegeben werden:
 
