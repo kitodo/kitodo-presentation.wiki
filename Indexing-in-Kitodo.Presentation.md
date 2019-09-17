@@ -43,10 +43,10 @@ Bei einer Installation mit Composer wurde von uns (UB Mannheim) folgende Syntax 
 
 ```
 cd PfadZuComposerRootDir
-sudo -u www-data vendor/bin/typo3cms dlf:kitodo:index --doc "https://digi.bib.uni-mannheim.de/periodika/fileadmin/data/DeutReunP_856399094_19360528/DeutReunP_856399094_19360528.xml" --pid 6 --solr 1
+sudo -u www-data vendor/bin/typo3 kitodo:index --doc "https://digi.bib.uni-mannheim.de/periodika/fileadmin/data/DeutReunP_856399094_19360528/DeutReunP_856399094_19360528.xml" --pid 6 --solr 1
 ```
 
-Es stehen zwei Optionen zur Verfügung: `dlf:kitodo:index` und `dlf:kitodo:reindex`. 
+Es stehen zwei Optionen zur Verfügung: `kitodo:index` und `kitodo:reindex`. 
 
 #### Beim Indexieren müssen folgende Parameter angegeben werden:
 
@@ -56,6 +56,6 @@ Es stehen zwei Optionen zur Verfügung: `dlf:kitodo:index` und `dlf:kitodo:reind
 
 #### Beim ReIndexieren müssen folgende Parameter angegeben werden:
 
-* `--coll UID` (UID der Sammlung)
+* `--coll UID` (UID der Sammlung) | --all (alle Sammlungen)
 * `--pid UID` (TYPO3 page id des Dateiordners, in dem die Records gespeichert werden sollen)
 * `--solr UID` (ID des Solr Cores, der von Kitodo.Presentation angelegt wurde)
